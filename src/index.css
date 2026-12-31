@@ -1,0 +1,47 @@
+@import 'tailwindcss';
+@import 'pretendard/dist/web/variable/pretendardvariable-dynamic-subset.css';
+
+@theme {
+  --font-sans: 'Pretendard Variable', Pretendard, -apple-system, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;
+  --color-paper: #faf7f2;
+  --color-coral: #e86a33;
+  --color-coral-ink: #b3440f;
+  --color-coral-soft: #fce8dd;
+  --color-navy: #1f3b4d;
+  --color-navy-soft: #53697a;
+  --color-teal: #0f7f92;
+  --color-teal-soft: #dcecee;
+  --color-sun: #f2b544;
+  --color-sun-soft: #fdf1d6;
+  --color-line: #e6ddd0;
+}
+
+@layer base {
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    @apply bg-paper font-sans text-navy antialiased;
+    word-break: keep-all;
+    overflow-wrap: anywhere;
+  }
+  button, select, summary { cursor: pointer; }
+  button:disabled { cursor: not-allowed; }
+  :focus-visible { outline: 3px solid var(--color-teal); outline-offset: 2px; }
+  dialog { margin: auto; }
+  dialog::backdrop { background: rgb(31 59 77 / 0.45); }
+}
+
+@layer components {
+  .btn-main, .btn-dark, .btn-line { @apply inline-flex min-h-12 items-center justify-center gap-2 rounded-xl px-5 text-base font-bold transition-colors disabled:opacity-45; }
+  /* 흰 글자 대비(3:1)를 지키려고 코랄 버튼은 항상 19px 굵은 글씨를 쓴다 */
+  .btn-main { @apply min-h-14 bg-coral text-[19px] font-extrabold text-white hover:bg-[#d95c26]; }
+  .btn-dark { @apply bg-navy text-white hover:bg-[#2b4f66]; }
+  .btn-line { @apply border-2 border-navy/20 bg-white text-navy hover:border-navy/50; }
+  .panel { @apply rounded-2xl border border-line bg-white p-5 sm:p-6; }
+  .field { @apply min-h-12 w-full rounded-xl border-2 border-navy/20 bg-white px-4 text-base text-navy focus:border-teal focus:outline-none; }
+  .chip { @apply inline-flex items-center rounded-md px-2 py-0.5 text-[13px] font-bold; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .rise { animation: rise 0.28s ease-out; }
+  @keyframes rise { from { opacity: 0; transform: translateY(10px); } }
+}
